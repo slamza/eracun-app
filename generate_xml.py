@@ -26,7 +26,13 @@ CUSTOMIZATION_ID = (
 
 
 def _e(s) -> str:
-    return escape(str(s), quote=True)
+    """Escape for XML. Treats None and 'None' as empty string."""
+    if s is None:
+        return ""
+    s = str(s)
+    if s == "None":
+        return ""
+    return escape(s, quote=True)
 
 
 def _validate(inv: dict) -> list[str]:

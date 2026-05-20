@@ -12,6 +12,7 @@ Input schema — see example_input.json.
 """
 from __future__ import annotations
 
+import base64
 import json
 import sys
 import uuid
@@ -204,6 +205,21 @@ def build_invoice_xml(inv: dict) -> str:
     <cbc:EndDate>{inv['period_end']}</cbc:EndDate>
   </cac:InvoicePeriod>"""
 
+    # Optional PDF attachment (base64 inside AdditionalDocumentReference).
+    # Pass via inv["pdf_attachment"] = {"filename": "x.pdf", "bytes": b"..."}.
+    attachment_xml = ""
+    pdf_att = inv.get("pdf_attachment")
+    if pdf_att and pdf_att.get("bytes"):
+        b64 = base64.b64encode(pdf_att["bytes"]).decode("ascii")
+        filename = _e(pdf_att.get("filename") or f"{inv['invoice_id']}.pdf")
+        attachment_xml = f"""  <cac:AdditionalDocumentReference>
+    <cbc:ID>{_e(inv['invoice_id'])}</cbc:ID>
+    <cbc:DocumentDescription>Račun u PDF formatu</cbc:DocumentDescription>
+    <cac:Attachment>
+      <cbc:EmbeddedDocumentBinaryObject mimeCode="application/pdf" filename="{filename}">{b64}</cbc:EmbeddedDocumentBinaryObject>
+    </cac:Attachment>
+  </cac:AdditionalDocumentReference>"""
+
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
          xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
@@ -221,6 +237,7 @@ def build_invoice_xml(inv: dict) -> str:
   <cbc:TaxPointDate>{inv['delivery_date']}</cbc:TaxPointDate>
   <cbc:DocumentCurrencyCode>{currency}</cbc:DocumentCurrencyCode>
 {period_xml}
+{attachment_xml}
 {_party('AccountingSupplierParty', inv['supplier'])}
 {_party('AccountingCustomerParty', inv['customer'])}
 {delivery_xml}

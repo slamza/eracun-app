@@ -163,6 +163,7 @@ def _process(
     pdfs: list[tuple[str, bytes]],
     api_key: str,
     default_customer: dict | None = None,
+    embed_pdf: bool = False,
 ) -> list[dict]:
     results: list[dict] = []
     progress = st.progress(0.0, text="Spreman...")
@@ -170,6 +171,8 @@ def _process(
         progress.progress((i - 1) / len(pdfs), text=f"Obrađujem {name} ({i}/{len(pdfs)})...")
         try:
             data = extract_invoice_data(content, api_key, default_customer=default_customer)
+            if embed_pdf:
+                data["pdf_attachment"] = {"filename": name, "bytes": content}
             xml = build_invoice_xml(data)
             results.append({"name": name, "xml": xml, "data": data, "error": None})
         except (ExtractionError, ValueError) as e:
@@ -225,6 +228,18 @@ def _build_zip(results: list[dict], summary: pd.DataFrame) -> bytes:
 api_key = _get_api_key()
 default_customer = _get_default_customer()
 
+with st.sidebar:
+    st.divider()
+    embed_pdf = st.checkbox(
+        "📎 Ugradi PDF kao privitak u XML",
+        value=False,
+        help=(
+            "Ako uključeno, originalni PDF se base64-enkodira i ubacuje u XML "
+            "(AdditionalDocumentReference). XML postaje ~1.5× veći, ali sadrži "
+            "izvorni dokument za audit / arhivu (kao Unikom e-Račun primjer)."
+        ),
+    )
+
 if not api_key:
     st.info("👈 Unesi Gemini API ključ u sidebar da krenemo.")
     st.stop()
@@ -250,7 +265,7 @@ if not pdfs:
 
 if st.button("🚀 Konvertiraj u XML", type="primary", use_container_width=True):
     with st.spinner("Šaljem PDF-ove na Gemini API..."):
-        results = _process(pdfs, api_key, default_customer=default_customer)
+        results = _process(pdfs, api_key, default_customer=default_customer, embed_pdf=embed_pdf)
     st.session_state["results"] = results
 
 if "results" in st.session_state:

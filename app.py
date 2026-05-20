@@ -232,11 +232,13 @@ with st.sidebar:
     st.divider()
     embed_pdf = st.checkbox(
         "📎 Ugradi PDF kao privitak u XML",
-        value=False,
+        value=True,
         help=(
-            "Ako uključeno, originalni PDF se base64-enkodira i ubacuje u XML "
-            "(AdditionalDocumentReference). XML postaje ~1.5× veći, ali sadrži "
-            "izvorni dokument za audit / arhivu (kao Unikom e-Račun primjer)."
+            "Originalni PDF se base64-enkodira i ubacuje u XML "
+            "(AdditionalDocumentReference). Synesis ePortal i sličan softver "
+            "tada prikazuju PDF uz dokument bez potrebe za odvojenom datotekom. "
+            "XML postaje ~1.5× veći. Isključi ako želiš manje XML-ove i imaš "
+            "PDF arhiviran negdje drugdje."
         ),
     )
 

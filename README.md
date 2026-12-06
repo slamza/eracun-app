@@ -12,6 +12,8 @@ license: mit
 
 # PDF → HR e-Račun XML
 
+> **English:** Open-source batch converter that turns Croatian PDF invoices into UBL 2.1 e-invoice XML (HR CIUS 2025 / EN 16931) for import into accounting software. Built for bookkeepers handling dozens of incoming invoices a day. Croatia moved B2B invoicing to mandatory e-invoices in 2026, and there is almost no open tooling for it — this project aims to fill that gap. Contributions welcome.
+
 Besplatna web aplikacija za batch konverziju hrvatskih PDF računa (fiskalnih, R-1, B2B) u UBL 2.1 e-Račun XML format (HR CIUS 2025 / EN 16931). Namijenjeno **knjigovođama** koji obrađuju desetke ulaznih računa dnevno za uvoz u Minimax, Pantheon, Synesis, 4D Wand i sl.
 
 ## Što radi
@@ -80,6 +82,21 @@ Za prosječnog knjigovođu (~50-200 računa dnevno) — više nego dovoljno.
 
 Output XML je validan za **uvoz** u računovodstveni softver — za **slanje** u B2B mrežu trebaš posrednika.
 
+## Status i plan razvoja
+
+Projekt je u ranoj fazi i aktivno se razvija. Plan:
+
+- [ ] Validacija izlaza prema službenim HR CIUS / EN 16931 Schematron pravilima
+- [ ] Izravni uvozni formati za Minimax, Synesis i Pantheon
+- [ ] CLI za batch obradu bez web sučelja
+- [ ] Testni skup anonimiziranih primjera računa i automatski testovi
+- [ ] Podrška za lokalne / alternativne modele (bez slanja PDF-a vanjskom API-ju)
+- [ ] Čitanje ulaznih e-Račun XML-ova i izvoz u knjige URA
+
+## Doprinosi
+
+Prijedlozi, prijave grešaka i pull requestovi su dobrodošli — otvori *issue* s opisom problema ili primjerom računa (**bez stvarnih osobnih podataka i OIB-a**).
+
 ## Datoteke
 
 - `app.py` — Streamlit UI
@@ -91,4 +108,4 @@ Output XML je validan za **uvoz** u računovodstveni softver — za **slanje** u
 
 ## Licenca
 
-MIT
+MIT — vidi [LICENSE](LICENSE).

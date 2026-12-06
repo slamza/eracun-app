@@ -1,0 +1,41 @@
+{
+  "invoice_id": "2026-1",
+  "issue_date": "2026-03-15",
+  "issue_time": "09:30:00",
+  "delivery_date": "2026-03-15",
+  "due_date": "2026-03-30",
+  "currency": "EUR",
+  "note": "Primjer, nije stvarni račun",
+  "payment_means_code": "30",
+  "payment_id": "2026-1",
+  "iban": "HR0610000000000000001",
+  "supplier": {
+    "oib": "12345678903",
+    "name": "Izmišljena Tvrtka d.o.o.",
+    "street": "Testna ulica 1",
+    "city": "Zagreb",
+    "zip": "10000",
+    "country": "HR"
+  },
+  "customer": {
+    "oib": "10987654326",
+    "name": "Uzorak Kupac d.o.o.",
+    "street": "Primjer trg 2",
+    "city": "Zagreb",
+    "zip": "10000",
+    "country": "HR"
+  },
+  "lines": [
+    {
+      "name": "Usluga savjetovanja",
+      "qty": 2,
+      "unit": "H87",
+      "unit_price": 40.0,
+      "line_amount": 80.0,
+      "vat_pct": 25
+    }
+  ],
+  "vat_groups": [
+    {"base": 80.0, "vat": 20.0, "pct": 25}
+  ]
+}

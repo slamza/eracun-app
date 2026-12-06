@@ -14,10 +14,13 @@ from extract import extract_invoice_data, ExtractionError
 from generate_xml import build_invoice_xml
 
 CUSTOMERS_FILE = Path(__file__).parent / "customers.json"
+# On a shared/public deployment (e.g. Hugging Face Spaces) customers must not be
+# written to a server file, or every visitor would see them. Keep them per-session.
+PERSIST_CUSTOMERS = not os.environ.get("SPACE_ID") and os.environ.get("ERACUN_SHARED") != "1"
 
 
 def _load_customers() -> list[dict]:
-    if CUSTOMERS_FILE.exists():
+    if PERSIST_CUSTOMERS and CUSTOMERS_FILE.exists():
         try:
             data = json.loads(CUSTOMERS_FILE.read_text(encoding="utf-8"))
             return data if isinstance(data, list) else []
@@ -27,6 +30,8 @@ def _load_customers() -> list[dict]:
 
 
 def _save_customers(customers: list[dict]) -> None:
+    if not PERSIST_CUSTOMERS:
+        return
     CUSTOMERS_FILE.write_text(
         json.dumps(customers, indent=2, ensure_ascii=False),
         encoding="utf-8",

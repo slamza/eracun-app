@@ -14,9 +14,10 @@ from extract import extract_invoice_data, ExtractionError
 from generate_xml import build_invoice_xml
 
 CUSTOMERS_FILE = Path(__file__).parent / "customers.json"
-# On a shared/public deployment (e.g. Hugging Face Spaces) customers must not be
-# written to a server file, or every visitor would see them. Keep them per-session.
-PERSIST_CUSTOMERS = not os.environ.get("SPACE_ID") and os.environ.get("ERACUN_SHARED") != "1"
+# Customers are kept only in the browser session by default, so a shared/public
+# deployment never writes one visitor's customers where others could see them.
+# For a private local install set ERACUN_PERSIST=1 to remember them in customers.json.
+PERSIST_CUSTOMERS = os.environ.get("ERACUN_PERSIST") == "1"
 
 
 def _load_customers() -> list[dict]:
@@ -85,7 +86,8 @@ def _get_default_customer() -> dict | None:
         st.subheader("📌 Default kupac")
         st.caption(
             "Koristi se za POS račune (Plodine, Müller, restorani...) gdje Gemini "
-            "ne uspije naći OIB kupca na PDF-u. Kupci se pamte između sesija."
+            "ne uspije naći OIB kupca na PDF-u. Kupci se pamte samo dok je stranica otvorena "
+            "(lokalno: ERACUN_PERSIST=1 za trajno spremanje)."
         )
 
         if customers:

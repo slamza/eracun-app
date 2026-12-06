@@ -16,6 +16,8 @@ license: mit
 
 Besplatna web aplikacija za batch konverziju hrvatskih PDF računa (fiskalnih, R-1, B2B) u UBL 2.1 e-Račun XML format (HR CIUS 2025 / EN 16931). Namijenjeno **knjigovođama** koji obrađuju desetke ulaznih računa dnevno za uvoz u Minimax, Pantheon, Synesis, 4D Wand i sl.
 
+**▶ Isprobaj odmah: [eracun-app.streamlit.app](https://eracun-app.streamlit.app)** (potreban besplatan Gemini API ključ)
+
 ## Što radi
 
 - Učitaš jedan ili više PDF-ova (ili ZIP s više njih)
@@ -40,6 +42,7 @@ git clone <repo>
 cd eracun-app
 pip install -r requirements.txt
 export GEMINI_API_KEY=your-key
+export ERACUN_PERSIST=1   # opcionalno: trajno pamti kupce u customers.json
 streamlit run app.py
 ```
 

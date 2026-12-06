@@ -1,0 +1,36 @@
+{
+  "invoice_id": "2026-2",
+  "issue_date": "2026-04-01",
+  "issue_time": "14:05:00",
+  "delivery_date": "2026-04-01",
+  "due_date": "2026-04-15",
+  "currency": "EUR",
+  "payment_means_code": "48",
+  "payment_id": "2026-2",
+  "supplier": {
+    "oib": "12345678903",
+    "name": "Izmišljena Tvrtka d.o.o.",
+    "street": "Testna ulica 1",
+    "city": "Zagreb",
+    "zip": "10000",
+    "country": "HR"
+  },
+  "customer": {
+    "oib": "10987654326",
+    "name": "Uzorak Kupac d.o.o.",
+    "street": "Primjer trg 2",
+    "city": "Zagreb",
+    "zip": "10000",
+    "country": "HR"
+  },
+  "lines": [
+    {"name": "Usluga A", "qty": 1, "unit": "H87", "unit_price": 100.0, "line_amount": 100.0, "vat_pct": 25},
+    {"name": "Usluga B", "qty": 1, "unit": "H87", "unit_price": 20.0, "line_amount": 20.0, "vat_pct": 13},
+    {"name": "Usluga C", "qty": 1, "unit": "HUR", "unit_price": 10.0, "line_amount": 10.0, "vat_pct": 5}
+  ],
+  "vat_groups": [
+    {"base": 100.0, "vat": 25.0, "pct": 25},
+    {"base": 20.0, "vat": 2.6, "pct": 13},
+    {"base": 10.0, "vat": 0.5, "pct": 5}
+  ]
+}

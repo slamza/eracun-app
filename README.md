@@ -48,6 +48,33 @@ streamlit run app.py
 
 Otvori http://localhost:8501.
 
+## Testovi
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest
+```
+
+English: `pytest` mocks Gemini, so it needs no network and no API key. GitHub Actions runs the same suite on every push and pull request.
+
+`requirements-dev.txt` povlači i aplikacijske ovisnosti. Testovi mockiraju Gemini: ne trebaju mrežu ni `GEMINI_API_KEY`. Pokrivaju matematiku PDV-a, rubne slučajeve parsiranja JSON-a i generiranje XML-a iz izmišljenih podataka (nema stvarnih tvrtki ni OIB-ova).
+
+GitHub Actions (`.github/workflows/tests.yml`) pokreće `pytest` na svakom pushu i pull requestu, na Pythonu 3.12.
+
+## Validacija XML-a
+
+Nakon što se XML složi, aplikacija ga provjeri i rezultat upiše u stupac **Validacija** te u odjeljak "Validacija". ZIP se i dalje može preuzeti.
+
+| Provjera | Artefakti | Uvjeti |
+|---|---|---|
+| UBL 2.1 XSD | `schemas/ubl/xsdrt/` (OASIS runtime sheme) | obavijest u svakoj datoteci; nije MIT |
+| EN 16931 1.3.17 | `schemas/en16931/` | EUPL 1.2 |
+| HR CIUS, objava 13. 3. 2026. (na snazi od 15. 3. 2026.) | `schemas/hr-cius/` | službeni Schematron Porezne uprave; dalje se smije dijeliti uz navođenje izvora. Nije MIT |
+
+EN 16931 upozorenja `UBL-CR-*` (IssueTime, UUID, CopyIndicator, HR oznaka kategorije PDV-a) ostaju upozorenja. HR CIUS ta polja traži.
+
+Trenutni generator još ne ispunjava cijeli HR CIUS: nema OIB operatera (`HR-BR-9`, `HR-BR-37`) ni KPD klasifikaciju stavke (`HR-BR-25`, `listID` `CG`). To se vidi u rezultatu. Sheme, checksume i kako ubaciti noviju objavu Porezne uprave: [schemas/NOTICE.md](schemas/NOTICE.md). Ukratko: zamijeni `.sch` datoteke i pokreni `python scripts/compile_hr_schematron.py`, ili postavi `ERACUN_HR_CIUS_XSLT` na vlastiti kompilirani XSLT.
+
 ## Deploy na Hugging Face Spaces (besplatno)
 
 1. Napravi novi Space na https://huggingface.co/new-space
@@ -89,10 +116,10 @@ Output XML je validan za **uvoz** u računovodstveni softver — za **slanje** u
 
 Projekt je u ranoj fazi i aktivno se razvija. Plan:
 
-- [ ] Validacija izlaza prema službenim HR CIUS / EN 16931 Schematron pravilima
+- [x] Validacija izlaza prema UBL 2.1 XSD, EN 16931 i službenom HR CIUS Schematronu (HR CIUS još prijavljuje KPD i operatera — vidi gore)
 - [ ] Izravni uvozni formati za Minimax, Synesis i Pantheon
 - [ ] CLI za batch obradu bez web sučelja
-- [ ] Testni skup anonimiziranih primjera računa i automatski testovi
+- [x] Testni skup anonimiziranih primjera računa i automatski testovi
 - [ ] Podrška za lokalne / alternativne modele (bez slanja PDF-a vanjskom API-ju)
 - [ ] Čitanje ulaznih e-Račun XML-ova i izvoz u knjige URA
 
@@ -104,8 +131,12 @@ Prijedlozi, prijave grešaka i pull requestovi su dobrodošli — otvori *issue*
 
 - `app.py` — Streamlit UI
 - `extract.py` — Gemini-based PDF ekstrakcija
-- `generate_xml.py` — UBL 2.1 XML generator + validacija
+- `generate_xml.py` — UBL 2.1 XML generator + provjera iznosa
+- `validate_xml.py` — UBL XSD, EN 16931 i HR CIUS
+- `schemas/` — službene sheme i pravila (licence: `schemas/NOTICE.md`)
+- `tests/` — pytest
 - `requirements.txt` — Python ovisnosti
+- `requirements-dev.txt` — pytest
 - `packages.txt` — sistemski paketi (poppler-utils za HF Spaces)
 - `.env.example` — primjer env varijable
 
